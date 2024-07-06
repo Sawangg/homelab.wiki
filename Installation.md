@@ -42,7 +42,7 @@ _*Update the image name with your own_
 
 Copy the files in the boot directory to the boot partition.
 ```
-cp ./root/boot ./boot
+mv ./root/boot/* ./boot
 ```
 
 ## Optional: Populate a boot folder for Raspberry Pi 4
