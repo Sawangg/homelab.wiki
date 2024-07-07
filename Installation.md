@@ -21,12 +21,8 @@ If `mkfs.vfat` is an unknown command on your host machine, install `pacman -S do
 
 # Mount the partitions
 ```sh
-mkdir temp
-cd temp
-mkdir boot
-mkdir root
-mount /dev/sda1 ./boot
-mount /dev/sda2 ./root
+mount /dev/sda2 /mnt
+mount /dev/sda1 /mnt/boot
 ```
 
 # Download the image and extract
@@ -34,35 +30,23 @@ mount /dev/sda2 ./root
 Download the image on [https://armtixlinux.org/images/](https://armtixlinux.org/images/) and extract it
 ```sh
 curl -o armtix-dinit-20240303.tar.xz https://armtixlinux.org/images/armtix-dinit-20240303.tar.xz
-tar -xJvf armtix-dinit-20240303.tar.xz -C root
+tar -xJvf armtix-dinit-20240303.tar.xz -C /mnt
 ```
 _*Update the image name with your own_
 
-# Populate the boot folder
+# Populate the boot folder for a Raspberry Pi 4
 
-Copy the files in the boot directory to the boot partition.
-```
-mv ./root/boot/* ./boot
-```
-
-## Optional: Populate a boot folder for Raspberry Pi 4
-
-The method above will not work for the Raspberry Pi 4 according to [https://info.armtixlinux.org/raspberrypi4.html](https://info.armtixlinux.org/raspberrypi4.html). Instead download the boot loader from the ALARM (ArchLinuxARM) repository
+We need an extra step according to [https://info.armtixlinux.org/raspberrypi4.html](https://info.armtixlinux.org/raspberrypi4.html). Download the boot loader from the ALARM (ArchLinuxARM) repository
 ```sh
 curl -o raspberrypi-bootloader-20240701-1-any.pkg.tar.xz https://ca.us.mirror.archlinuxarm.org/armv7h/alarm/raspberrypi-bootloader-20240701-1-any.pkg.tar.xz
-tar -xJf raspberrypi-bootloader-20240701-1-any.pkg.tar.xz -C boot
-cd ./boot/boot
-mv * ..
-cd ..
-rm -r boot
-cd ..
+tar -xJf raspberrypi-bootloader-20240701-1-any.pkg.tar.xz -C /mnt/boot
 ```
 
 # Update fstab
 
 Open the fstab with
 ```sh
-vim ./root/etc/fstab
+vim /mnt/etc/fstab
 ```
 
 Now add this line
@@ -72,7 +56,8 @@ Now add this line
 
 # Fix sudo permissions
 ```sh
-chmod 4755 ./root/usr/bin/sudo
+chown root:root /mnt/usr/bin/sudo
+chmod 4755 /mnt/usr/bin/sudo
 ```
 
 # Unmount
@@ -82,8 +67,9 @@ umount /dev/sda1
 umount /dev/sda2
 ```
 
-# Login
+Plug your device, you should see the login tty.
 
+# Login
 ```
 username: armlinux
 password: armlinux 
