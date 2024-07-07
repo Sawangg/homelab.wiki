@@ -47,6 +47,25 @@ doas mv /mnt/boot/boot/* /mnt/boot
 doas rm -r /mnt/boot/boot
 ```
 
+Then create the file called `config.txt` in `/mnt/boot` using `doas vim /mnt/boot/config.txt` with the content
+```
+enable_uart=1
+arm_64bit=1
+kernel=/Image
+initramfs /initramfs-linux.img followkernel
+device-tree=/dtbs/broadcom/bcm2711-rpi-4-b.dtb
+```
+
+Then, print your partitions UUID with
+```sh
+doas blkid
+```
+Keep them in mind and create a new file called `cmdline.txt` in `/mnt/boot` using `doas vim /mnt/boot/cmdline.txt` with
+```
+root=PARTUUID=uuid-02 rw rootwait console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 smsc95xx.turbo_mode=N dwc_otg.lpm_enable=0 loglevel=4 elevator=noop
+```
+Replace `uuid-02` with your own PARTUUID of `/dev/sda2` you have found in the result of `doas blkid`. 
+
 # Update fstab
 
 Open the fstab with
@@ -54,9 +73,11 @@ Open the fstab with
 vim /mnt/etc/fstab
 ```
 
-Now add this line
+Now complete it with your own UUIDs
 ```
-/dev/mmcblk1p1  /boot   vfat    defaults        0       0
+tmpfs		/tmp	tmpfs	defaults,nosuid,nodev   0       0
+UUID=24f1b77b-c9f4-473d-9a74-dd2075701fc9 / ext4 defaults 0 1
+UUID=DF19-4A9C /boot vfat defaults 0 2
 ```
 
 # Fix sudo permissions
