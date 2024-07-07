@@ -31,7 +31,7 @@ doas mount /dev/sda2 /mnt
 Download the image on [https://armtixlinux.org/images/](https://armtixlinux.org/images/) and extract it
 ```sh
 curl -o armtix-dinit-20240303.tar.xz https://armtixlinux.org/images/armtix-dinit-20240303.tar.xz
-tar -xJvf armtix-dinit-20240303.tar.xz -C /mnt
+doas tar -xJvf armtix-dinit-20240303.tar.xz -C /mnt
 ```
 _*Update the image name with your own_
 
@@ -45,7 +45,7 @@ doas mount /dev/sda1 /mnt/boot
 We need an extra step according to [https://info.armtixlinux.org/raspberrypi4.html](https://info.armtixlinux.org/raspberrypi4.html). Download the boot loader from the ALARM (ArchLinuxARM) repository
 ```sh
 curl -o raspberrypi-bootloader-20240701-1-any.pkg.tar.xz https://ca.us.mirror.archlinuxarm.org/armv7h/alarm/raspberrypi-bootloader-20240701-1-any.pkg.tar.xz
-tar -xJf raspberrypi-bootloader-20240701-1-any.pkg.tar.xz -C /mnt/boot
+doas tar -xJf raspberrypi-bootloader-20240701-1-any.pkg.tar.xz -C /mnt/boot
 ```
 
 # Update fstab
