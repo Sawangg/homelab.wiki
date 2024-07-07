@@ -7,12 +7,12 @@ Assuming my device is at `/dev/sda`. Use fdisk.
 ```sh
 doas fdisk /dev/sda
 ```
-- Type o. This will purge any partitions on the drive.  
-- Type p to list partitions. To check if any partition is still present.  
-- To create the boot partition: Type n, then p for primary, 1 for the first partition on the drive, press ENTER to accept the default first sector, then type +512M for the last sector.  
-- Type t, then c to set the first partition to type W95 FAT32 (LBA).  
-- To create the root partition: Type n, then p for primary, 2 for the second partition on the drive, and then press ENTER twice to accept the default first and last sector.  
-- Write the partition table and exit by typing w.  
+- Type `o`. This will purge any partitions on the drive.  
+- Type `p` to list partitions. To check if any partition is still present.  
+- To create the boot partition: Type `n`, then `p` for primary, press `ENTER` for the first partition on the drive, press `ENTER` to accept the default first sector, then type `+512M` for the last sector.  
+- Type `t`, then `c` to set the first partition to type W95 FAT32 (LBA).  
+- To create the root partition: Type `n`, then `p` for primary, `ENTER` for the second partition on the drive, and then press `ENTER` twice to accept the default first and last sector.  
+- Write the partition table and exit by typing `w`.  
 
 # Format the two partitions
 ```sh
