@@ -24,6 +24,8 @@ If `mkfs.vfat` is an unknown command on your host machine, install `pacman -S do
 # Mount the first partition
 ```sh
 doas mount /dev/sda2 /mnt
+doas mkdir /mnt/boot
+doas mount /dev/sda1 /mnt/boot
 ```
 
 # Download the image and extract
@@ -36,11 +38,6 @@ doas tar -xJvf armtix-dinit-20240303.tar.xz -C /mnt
 _*Update the image name with your own_
 
 # Populate the boot folder for a Raspberry Pi 4
-
-First, we need to mount the boot partition
-```sh
-doas mount /dev/sda1 /mnt/boot
-```
 
 We need an extra step according to [https://info.armtixlinux.org/raspberrypi4.html](https://info.armtixlinux.org/raspberrypi4.html). Download the boot loader from the ALARM (ArchLinuxARM) repository
 ```sh
