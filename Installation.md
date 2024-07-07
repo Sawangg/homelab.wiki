@@ -51,7 +51,11 @@ The method above will not work for the Raspberry Pi 4 according to [https://info
 ```sh
 curl -o raspberrypi-bootloader-20240701-1-any.pkg.tar.xz https://ca.us.mirror.archlinuxarm.org/armv7h/alarm/raspberrypi-bootloader-20240701-1-any.pkg.tar.xz
 tar -xJf raspberrypi-bootloader-20240701-1-any.pkg.tar.xz -C boot
-mv ./boot/boot ./boot
+cd ./boot/boot
+mv * ..
+cd ..
+rm -r boot
+cd ..
 ```
 
 # Update fstab
