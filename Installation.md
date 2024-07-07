@@ -1,9 +1,11 @@
+We're going to assume you're using `doas` to elevate privilege. You can replace it by the more common `sudo` or run everything in a root terminal (not recommended)
+
 # Partition the SD card
 
 Assuming my device is at /dev/sda. Use fdisk.
 
 ```sh
-fdisk /dev/sda
+doas fdisk /dev/sda
 ```
 - Type o. This will purge any partitions on the drive.  
 - Type p to list partitions. To check if any partition is still present.  
@@ -14,15 +16,15 @@ fdisk /dev/sda
 
 # Format the two partitions
 ```sh
-mkfs.vfat /dev/sda1
-mkfs.ext4 /dev/sda2
+doas mkfs.vfat /dev/sda1
+doas mkfs.ext4 /dev/sda2
 ```
 If `mkfs.vfat` is an unknown command on your host machine, install `pacman -S dosfstools`.
 
 # Mount the partitions
 ```sh
-mount /dev/sda2 /mnt
-mount /dev/sda1 /mnt/boot
+doas mount /dev/sda2 /mnt
+doas mount /dev/sda1 /mnt/boot
 ```
 
 # Download the image and extract
@@ -56,15 +58,15 @@ Now add this line
 
 # Fix sudo permissions
 ```sh
-chown root:root /mnt/usr/bin/sudo
-chmod 4755 /mnt/usr/bin/sudo
+doas chown root:root /mnt/usr/bin/sudo
+doas chmod 4755 /mnt/usr/bin/sudo
 ```
 
 # Unmount
 Don't forget to unmount before plugging your SD card.
 ```sh
-umount /dev/sda1
-umount /dev/sda2
+doas umount /dev/sda1
+doas umount /dev/sda2
 ```
 
 Plug your device, you should see the login tty.
