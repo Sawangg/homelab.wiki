@@ -43,6 +43,8 @@ We need an extra step according to [https://info.armtixlinux.org/raspberrypi4.ht
 ```sh
 curl -o raspberrypi-bootloader-20240701-1-any.pkg.tar.xz https://ca.us.mirror.archlinuxarm.org/armv7h/alarm/raspberrypi-bootloader-20240701-1-any.pkg.tar.xz
 doas tar -xJf raspberrypi-bootloader-20240701-1-any.pkg.tar.xz -C /mnt/boot
+doas mv /mnt/boot/boot/* /mnt/boot
+doas rm -r /mnt/boot/boot
 ```
 
 # Update fstab
