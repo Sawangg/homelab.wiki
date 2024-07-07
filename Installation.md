@@ -2,7 +2,7 @@ We're going to assume you're using `doas` to elevate privilege. You can replace 
 
 # Partition the SD card
 
-Assuming my device is at /dev/sda. Use fdisk.
+Assuming my device is at `/dev/sda`. Use fdisk.
 
 ```sh
 doas fdisk /dev/sda
