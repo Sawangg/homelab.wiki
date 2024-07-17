@@ -17,7 +17,7 @@ We resized the partition but we need to expand our filesystem to use the availab
 sudo resize2fs /dev/sdX
 ```
 
-## Connect to wifi
+## Optional: Connect to wifi
 https://wiki.archlinux.org/title/Wpa_supplicant
 ```sh
 wpa_supplicant -B -i <interface> -c /etc/wpa_supplicant/wpa_supplicant.conf
