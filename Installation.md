@@ -27,6 +27,16 @@ Prevent the DNS from being edited
 chattr -i /etc/resolv.conf
 ```
 
+### Optional: Install iwd
+```sh
+xbps-install iwd
+ln -s /etc/sv/dbus /var/service/
+ln -s /etc/sv/iwd /var/service/
+sv start dbus
+sv start iwd
+iwctl --passphrase <passphrase> station <name> connect <SSID> # Connect to a wifi station directly
+```
+
 ## Update the system
 ```sh
 xbps-install -Su
