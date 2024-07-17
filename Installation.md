@@ -46,16 +46,6 @@ Restart the SSH service and connect
 sv restart sshd
 ```
 
-## Optional: Install iwd
-
-```sh
-sudo xbps-install iwd
-sudo ln -s /etc/sv/dbus /var/service/
-sudo ln -s /etc/sv/iwd /var/service/
-sudo sv start dbus
-sudo sv start iwd
-```
-
 # Install Ansible dependencies
 To run our our Ansible playbooks, we need to install the managed node requirements
 ```sh
