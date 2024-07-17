@@ -27,7 +27,7 @@ Prevent the DNS from being edited
 chattr -i /etc/resolv.conf
 ```
 
-### Optional: Install iwd
+### Optional: Install `iwd`
 ```sh
 xbps-install iwd
 ln -s /etc/sv/dbus /var/service/
