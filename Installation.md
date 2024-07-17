@@ -1,14 +1,20 @@
 ## Install
 Download the ARM image you want to use and run this command to flash it onto the SD card or the storage you want to use
 ```sh
-dd if=<image>.img of=/dev/sda bs=4M status=progress
+dd if=<image>.img of=/dev/sdX bs=4M status=progress
 ```
-Once it's done, start your machine.
+Once it's done, resize the root partition using `fdisk`.
 
 ## Login
-The default username and password is `root:voidlinux`. First thing is to configure the timezone
+The default username and password for Void Linux is `root:voidlinux`. First thing is to configure the timezone
 ```sh
 ln -sf /usr/share/zoneinfo/<timezone> /etc/localtime
+```
+
+## Resize the filesystem
+We resized the partition but we need to expand our filesystem to use the available space.
+```sh
+sudo resize2fs /dev/sdX
 ```
 
 ## Connect to wifi
@@ -19,6 +25,12 @@ wpa_supplicant -B -i <interface> -c /etc/wpa_supplicant/wpa_supplicant.conf
 Prevent the DNS from being edited
 ```sh
 chattr -i /etc/resolv.conf
+```
+
+## Update the system
+
+```sh
+xbps-install -Su
 ```
 
 ## Create a new user account
@@ -32,12 +44,6 @@ visudo # Uncomment wheel group
 Restart the SSH service and connect
 ```sh
 sv restart sshd
-```
-
-## Update the system
-
-```sh
-sudo xbps-install -Su
 ```
 
 ## Install iwd
