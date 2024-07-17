@@ -1,9 +1,9 @@
-## Install
-Download the ARM image you want to use and run this command to flash it onto the SD card or the storage you want to use
+# Install
+Download the [Void ARM image](https://voidlinux.org/download/#arm) you want to use and run this command to flash it onto the SD card or any other storage
 ```sh
 dd if=<image>.img of=/dev/sdX bs=4M status=progress
 ```
-Once it's done, resize the root partition using `fdisk`.
+Once it's done, resize the root partition using `fdisk`. You can then start your server
 
 ## Login
 The default username and password for Void Linux is `root:voidlinux`. First thing is to configure the timezone
