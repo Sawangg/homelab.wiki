@@ -46,15 +46,15 @@ echo "ignorepkg=sudo" > /etc/xbps.d/10-ignore.conf
 xbps-remove sudo
 ```
 
-Restart the SSH service and connect
-```sh
-sv restart sshd
-```
-
 ## Install Ansible dependencies
 To run our our Ansible playbooks, we need to install the managed node requirements
 ```sh
 sudo xbps-install python3 python3-pip
+```
+
+Restart the SSH service
+```sh
+sv restart sshd
 ```
 
 Your server is now ready to be used!
