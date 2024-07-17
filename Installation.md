@@ -46,7 +46,7 @@ Restart the SSH service and connect
 sv restart sshd
 ```
 
-## Install iwd
+## Optional: Install iwd
 
 ```sh
 sudo xbps-install iwd
@@ -55,19 +55,3 @@ sudo ln -s /etc/sv/iwd /var/service/
 sudo sv start dbus
 sudo sv start iwd
 ```
-
-## Install docker
-```sh
-sudo xbps-install docker
-sudo ln -s /etc/sv/docker /var/service/
-sudo sv start docker
-```
-
-## Install Kubernetes
-```sh
-sudo xbps-install curl
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/arm64/kubectl"
-sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
-kubectl version --client
-```
-
