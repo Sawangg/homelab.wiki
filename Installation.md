@@ -51,7 +51,7 @@ Restart the SSH service and connect
 sv restart sshd
 ```
 
-# Install Ansible dependencies
+## Install Ansible dependencies
 To run our our Ansible playbooks, we need to install the managed node requirements
 ```sh
 sudo xbps-install python3 python3-pip
