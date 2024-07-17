@@ -55,3 +55,9 @@ sudo ln -s /etc/sv/iwd /var/service/
 sudo sv start dbus
 sudo sv start iwd
 ```
+
+# Install Ansible dependencies
+To run our our Ansible playbooks, we need to install the managed node requirements
+```sh
+sudo xbps-install python3 python3-pip
+```
