@@ -1,4 +1,4 @@
-# Install
+# Install Void Linux
 Download the [Void ARM image](https://voidlinux.org/download/#arm) you want to use and run this command to flash it onto the SD card or any other storage
 ```sh
 dd if=<image>.img of=/dev/sdX bs=4M status=progress
