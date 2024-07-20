@@ -16,6 +16,11 @@ The default username and password for the root account of Void Linux is `root:vo
 ```sh
 ln -sf /usr/share/zoneinfo/<timezone> /etc/localtime
 ```
+Then, we'll start chrony to get a correct date
+```sh
+ln -s /etc/sv/chronyd /var/service/
+sv start chronyd
+```
 
 ## Optional: Connect to wifi
 https://wiki.archlinux.org/title/Wpa_supplicant
