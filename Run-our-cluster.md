@@ -12,7 +12,7 @@ doas pacman -S python-netaddr
 ```
 Finally, we'll need to install the required collections by running
 ```sh
-ansible-galaxy collection install -r ./Ansible/requirements.yml
+ansible-galaxy collection install -r ./requirements.yml
 ```
 
 ## Kubectl
@@ -29,7 +29,7 @@ First, edit the `hosts.ini` file to match with your ips. Then you'll have to edi
 
 Start provisioning of the cluster using the following command:
 ```sh
-ansible-playbook site.yml -i inventory/my-cluster/hosts.ini -k -K
+ansible-playbook site.yml -i inventory/hosts.ini -k -K
 ```
 
 ## 🔥 Remove k3s cluster
