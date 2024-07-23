@@ -16,29 +16,13 @@ ansible-galaxy collection install -r ./requirements.yml
 ```
 
 ## Kubectl
-We're also going to install `kubectl` locally to interact with our cluster.
+We're also going to install `kubectl` locally to interact with our cluster. You can build it from source or use the `AUR` like so
 ```sh
-scp user@your-ip:~/.kube/config ~/.kube/config
+yay -S kubectl-bin
 ```
 
-
-# Run our cluster
-First, edit the `hosts.ini` file to match with your ips. Then you'll have to edit `inventory/global_vars/all.yml` to match your environment (ex: username of your user account on the server).
-
-## ☸️ Create Cluster
-
-Start provisioning of the cluster using the following command:
-```sh
-ansible-playbook site.yml -i inventory/hosts.ini -k -K
-```
-
-## 🔥 Remove k3s cluster
-```sh
-ansible-playbook reset.yml -i inventory/hosts.ini -k -K
-```
-
-## Access our cluster
-To access our cluster on our local machine, we can run the following
+## Access our cluster locally
+Once you started the cluster, you can access it by running the following
 ```sh
 mkdir -p ~/.kube
 scp user@your-ip:~/.kube/config ~/.kube/config
