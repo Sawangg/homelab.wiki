@@ -14,7 +14,7 @@ ansible-galaxy collection install -r ./requirements.yml
 ```
 
 # Kubectl
-We're also going to install `kubectl` locally to interact with our cluster. You can build it from source, use your package manager or use the `AUR` like so if you're on an Arch based distro.
+We're also going to install `kubectl` locally to interact with our cluster. You can build it from source, use your package manager or use the `AUR` like so if you're on an Arch based distro
 ```sh
 yay -S kubectl-bin
 ```
