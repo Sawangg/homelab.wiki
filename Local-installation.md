@@ -1,6 +1,4 @@
-# Install local dependencies
-
-## Ansible
+# Ansible
 First, we'll install Ansible locally on our main PC or any UNIX machine you want. In this example, I'm running it in my local Artix Linux
 ```sh
 doas pacman -S ansible-core sshpass
@@ -15,13 +13,13 @@ Finally, we'll need to install the required collections by running
 ansible-galaxy collection install -r ./requirements.yml
 ```
 
-## Kubectl
+# Kubectl
 We're also going to install `kubectl` locally to interact with our cluster. You can build it from source or use the `AUR` like so
 ```sh
 yay -S kubectl-bin
 ```
 
-## Access our cluster locally
+# Access our cluster locally
 Once you started the cluster, you can access it by running the following
 ```sh
 mkdir -p ~/.kube
