@@ -1,6 +1,6 @@
-_Replace `/dev/sdX` with your actual disk in the following instructions as well as `doas` with `sudo` if you're base system is using `sudo`._
+_Replace `/dev/sdX` with your actual disk in the following instructions as well as `doas` with `sudo` if your system is using `sudo`._
 
-Download the [Void ARM image](https://voidlinux.org/download/#arm) you want to use and run this command to flash it onto the SD card or any other storage
+Download the [Void ARM image](https://voidlinux.org/download/#arm) you want to use and run this command on your local Linux machine to flash it onto the SD card or any other storage
 ```sh
 doas dd if=<image>.img of=/dev/sdX bs=4M status=progress
 ```
@@ -9,14 +9,14 @@ Once it's done, you should resize the root partition using `fdisk` to use the av
 doas fdisk /dev/sdX # Press E then select the root partition then ENTER then W
 doas resize2fs /dev/sdX # Make sure to select the root partition
 ```
-You can then start your server and plug a keyboard and screen to it.
+You can then start your server. You should be able to SSH to it, if not, plug a keyboard and a screen.
 
 ## Login
 The default username and password for the root account of Void Linux is `root:voidlinux`. First, we'll configure the timezone
 ```sh
 ln -sf /usr/share/zoneinfo/<timezone> /etc/localtime
 ```
-Then, we'll start chrony to get a correct date
+Then, we'll start chrony to get the correct date
 ```sh
 ln -s /etc/sv/chronyd /var/service/
 sv start chronyd
@@ -48,6 +48,7 @@ xbps-install -Su
 ```
 
 ## Create a new user account
+You'll need to create a non root user account. Keep in mind that this username is going to be used by the Ansible playbooks.
 ```sh
 useradd -m -G wheel -s /bin/bash <new_username>
 passwd <new_username>
@@ -67,9 +68,4 @@ To run our our Ansible playbooks, we need to install the managed node requiremen
 sudo xbps-install python3 python3-pip
 ```
 
-Restart the SSH service
-```sh
-sv restart sshd
-```
-
-Your server is now ready to be used!
+Your server is now ready to be used by our Kubernetes cluster!
