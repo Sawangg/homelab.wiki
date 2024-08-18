@@ -24,6 +24,7 @@ Then, we'll start chrony to get the correct date
 ```sh
 ln -s /etc/sv/chronyd /var/service/
 sv start chronyd
+date
 ```
 
 ## Optional: Connect to wifi
