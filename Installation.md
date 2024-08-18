@@ -10,7 +10,7 @@ doas dd if=<image>.img of=/dev/sdX bs=4M status=progress
 ```
 Once it's done, you should resize the root partition using `fdisk` to use the available space.
 ```sh
-doas fdisk /dev/sdX # Press E then select the root partition then ENTER then W
+doas fdisk /dev/sdX # Press Eethen select the root partition then ENTER then W
 doas resize2fs /dev/sdX # Make sure to select the root partition
 ```
 You can then start your server. You should be able to SSH to it, if not, plug a keyboard and a screen.
