@@ -1,6 +1,6 @@
 _Replace `/dev/sdX` with your actual disk in the following instructions as well as `doas` with `sudo` if your system is using `sudo`._
 
-Download the [Void ARM image](https://voidlinux.org/download/#arm) you want to use and run this command on your local Linux machine to flash it onto the SD card or any other storage
+Download the [Void ARM image](https://voidlinux.org/download/#arm platform) you want to use and run this command on your local Linux machine to flash it onto the SD card or any other storage
 ```sh
 doas dd if=<image>.img of=/dev/sdX bs=4M status=progress
 ```
