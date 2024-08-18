@@ -70,7 +70,7 @@ xbps-remove sudo
 ## Install Ansible dependencies
 To run our our Ansible playbooks, we need to install the managed node requirements
 ```sh
-sudo xbps-install python3 python3-pip
+doas xbps-install python3 python3-pip
 ```
 
 Your server is now ready to be used by our Kubernetes cluster!
