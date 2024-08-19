@@ -73,4 +73,10 @@ To run our our Ansible playbooks, we need to install the managed node requiremen
 xbps-install python3 python3-pip
 ```
 
+## Restart SSH
+For some reasons, you'll have to restart the SSH service to prevent a key exchange error
+```sh
+sv restart sshd
+```
+
 Your server is now ready to be used by our Kubernetes cluster!
