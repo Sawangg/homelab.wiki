@@ -39,3 +39,7 @@ If you got it, perfect! You just have to retrive the kubeconfig
 talosctl kubeconfig -n <node IP or DNS name>
 ```
 You can now access your cluster using `kubectl`!
+
+```sh
+kubectl get nodes
+```
