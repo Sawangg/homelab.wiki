@@ -28,7 +28,7 @@ Install it using the interactive TUI. You can see the progress of the install on
 ```sh
 talosctl dmesg -f -n <node IP or DNS name>
 ```
-If everything is working correctly, you should get a
+If everything is working correctly, you should get the following message
 
 ```txt
 [talos] machine is running and ready
