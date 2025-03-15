@@ -33,5 +33,9 @@ If everything is working correctly, you should get the following message
 ```txt
 [talos] machine is running and ready
 ```
+If you got it, perfect! You just have to retrive the kubeconfig
 
-
+```sh
+talosctl kubeconfig -n <node IP or DNS name>
+```
+You can now access your cluster using `kubectl`!
