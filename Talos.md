@@ -23,17 +23,12 @@ Now you must get the IP address of your server on your local network (use your r
 ```sh
 talosctl apply-config --insecure --mode=interactive --nodes <node IP or DNS name>
 ```
-Install it using the interactive TUI. You can see the progress of the install on the machine by running
+Install it using the interactive TUI. You can see all the info of your node remotely by running
 
 ```sh
-talosctl dmesg -f -n <node IP or DNS name>
+talosctl dashboard -n <node IP or DNS name>
 ```
-If everything is working correctly, you should get the following message
-
-```txt
-[talos] machine is running and ready
-```
-If you got it, perfect! You just have to retrive the kubeconfig
+You can then monitor if everything is working correctly and if so perfect! You just have to retrive the kubeconfig
 
 ```sh
 talosctl kubeconfig -n <node IP or DNS name>
