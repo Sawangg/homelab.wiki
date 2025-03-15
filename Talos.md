@@ -16,5 +16,13 @@ doas dd if=metal-arm64.raw of=/dev/your-disk conv=fsync bs=4M # be careful to ch
 rm metal-arm64.raw # if you don't want to keep the image locally
 ```
 
+# Create the cluster
+
+Now you must get the IP address of your server on your local network (use your router DHCP or any other mean) and make sure your machine can ping it. If all is good, you can run the following
+
+```sh
+talosctl apply-config --insecure --mode=interactive --nodes <node IP or DNS name>
+```
+
 
 
