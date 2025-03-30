@@ -20,6 +20,9 @@ rm metal-arm64.raw # if you don't want to keep the image locally
 
 ## Define the Kubernetes Endpoint
 
+Endpoints are the IPs of all the controlplanes
+
+## Create the cluster
 
 Next generate the configs
 ```sh
@@ -41,7 +44,7 @@ To create a controlplane:
 talosctl apply-config --insecure --nodes <node IP> --file controlplane.yaml
 ```
 
-Now configure the endpoints to the talosconfig file (endpoints are the IPs of all the controlplanes)
+Now configure the endpoints to the talosconfig file
 ```sh
 talosctl config endpoint <endpoint IPs separated by spaces> --talosconfig=./talosconfig
 ```
