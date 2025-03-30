@@ -28,15 +28,7 @@ Next generate the configs
 ```sh
 mkdir talos-configs
 cd talos-configs
-talosctl gen config homelab <cluster-endpoint>
-```
-Edit `controlpane.yml` with the following value
-
-```yml
-cluster:
-  network:
-    cni:
-      name: none
+talosctl gen config homelab <cluster-endpoint> --config-patch @patch.yaml
 ```
 
 To create a controlplane:
