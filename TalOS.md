@@ -55,7 +55,7 @@ Change the content of `patch.yml` with the content of the newly created `cilium.
 
 ## Patch FluxCD
 
-Download [https://github.com/fluxcd/flux2/releases/latest/download/install.yaml](kubectl apply -f https://github.com/fluxcd/flux2/releases/latest/download/install.yaml) and add the content of the `install.yaml` file to the `patch.yml`
+Download [https://github.com/fluxcd/flux2/releases/latest/download/install.yaml](https://github.com/fluxcd/flux2/releases/latest/download/install.yaml) and add the content of the `install.yaml` file to the `patch.yml`
 
 ## Install the machines
 
