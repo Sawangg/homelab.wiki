@@ -64,7 +64,7 @@ Next generate the configs
 ```sh
 mkdir talos-configs
 cd talos-configs
-talosctl gen config homelab https://<cluster-endpoint>:6443 --config-patch @patch.yml
+talosctl gen config homelab https://<cluster-endpoint>:6443 --config-patch @patches/gateway-api.yml --config-patch @patches/cilium.yml --config-patch @patches/fluxcd.yml
 ```
 
 To create a controlplane:
