@@ -73,7 +73,7 @@ Now configure the endpoints to the talosconfig file
 talosctl config endpoint <endpoint IPs separated by spaces> --talosconfig=./talosconfig
 ```
 
-Next bootstrap:
+Wait some times and next bootstrap:
 ```sh
 talosctl bootstrap --nodes <node IP> --talosconfig=./talosconfig -e <endpoint IP/DNS name>
 ```
