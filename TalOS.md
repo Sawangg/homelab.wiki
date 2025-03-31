@@ -67,12 +67,12 @@ talosctl bootstrap --nodes <node IP> --talosconfig=./talosconfig
 ```
 
 ```sh
-talosctl dashboard -n <node IP> --talosconfig=./talosconfig
+talosctl dashboard -n <node IP> --talosconfig=./talosconfig -e <endpoint IP/DNS name>
 ```
 You can then monitor if everything is working correctly and if so perfect! You just have to retrieve the kubeconfig
 
 ```sh
-talosctl kubeconfig --nodes <node IP> --talosconfig=./talosconfig -e <endpoint IP/DNS name>
+talosctl kubeconfig --nodes <node IP> --talosconfig=./talosconfig
 ```
 You can now access your cluster using `kubectl` on your local machine!
 
