@@ -22,6 +22,10 @@ rm metal-arm64.raw # if you don't want to keep the image locally
 
 Endpoints are the IPs of all the controlplanes
 
+```sh
+nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered'
+```
+
 ## Create the cluster
 
 Generate the cilium conf:
