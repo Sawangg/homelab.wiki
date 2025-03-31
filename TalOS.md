@@ -52,7 +52,7 @@ helm template \
     --set k8sServiceHost=localhost \
     --set k8sServicePort=7445 > cilium.yml
 ```
-Change the content of `patch.yml` with the content of the newly created `cilium.yml`
+Change the content of `patches/cilium.yml` with the content of the newly created `cilium.yml`
 
 ## Install the machines
 
