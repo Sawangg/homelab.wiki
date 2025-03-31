@@ -27,7 +27,7 @@ Here is a command using `nmap` to list all Talos running instances on your local
 nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered'
 ```
 
-## Patch Cilium
+## Patches
 
 Generate the cilium conf:
 ```sh
@@ -53,10 +53,6 @@ helm template \
     --set k8sServicePort=7445 > cilium.yml
 ```
 Change the content of `patch.yml` with the content of the newly created `cilium.yml`
-
-## Patch FluxCD
-
-Download [https://github.com/fluxcd/flux2/releases/latest/download/install.yaml](https://github.com/fluxcd/flux2/releases/latest/download/install.yaml) and add the content of the `install.yaml` file to the `patch.yml`
 
 ## Install the machines
 
