@@ -78,4 +78,5 @@ You can now access your cluster using `kubectl` on your local machine!
 
 ```sh
 kubectl get nodes
+kubectl get pods --all-namespaces
 ```
