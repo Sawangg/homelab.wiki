@@ -26,7 +26,7 @@ Endpoints are the IPs of all the controlplanes
 nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered'
 ```
 
-## Create the cluster
+## Patch Cilium
 
 Generate the cilium conf:
 ```sh
@@ -52,6 +52,12 @@ helm template \
     --set k8sServicePort=7445 > cilium.yml
 ```
 Change the content of `patch.yml` with the content of the newly created `cilium.yml`
+
+## Patch FluxCD
+
+Download [https://github.com/fluxcd/flux2/releases/latest/download/install.yaml](kubectl apply -f https://github.com/fluxcd/flux2/releases/latest/download/install.yaml) and add the content of the `install.yaml` file to the `patch.yml`
+
+## Install the machines
 
 Next generate the configs
 ```sh
