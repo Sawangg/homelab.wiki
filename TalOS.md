@@ -63,7 +63,7 @@ talosctl config endpoint <endpoint IPs separated by spaces> --talosconfig=./talo
 
 Next bootstrap:
 ```sh
-talosctl bootstrap --nodes <node IP> --talosconfig=./talosconfig
+talosctl bootstrap --nodes <node IP> --talosconfig=./talosconfig -e <endpoint IP/DNS name>
 ```
 
 ```sh
