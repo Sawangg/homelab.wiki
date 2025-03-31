@@ -40,7 +40,7 @@ helm template \
     --set cgroup.autoMount.enabled=false \
     --set cgroup.hostRoot=/sys/fs/cgroup \
     --set k8sServiceHost=localhost \
-    --set k8sServicePort=7445 > cilium.yaml
+    --set k8sServicePort=7445 > cilium.yml
 ```
 Change the content of `patch.yml` with the content of the newly created `cilium.yml`
 
@@ -48,7 +48,7 @@ Next generate the configs
 ```sh
 mkdir talos-configs
 cd talos-configs
-talosctl gen config homelab https://<cluster-endpoint>:6443 --config-patch @patch.yaml
+talosctl gen config homelab https://<cluster-endpoint>:6443 --config-patch @patch.yml
 ```
 
 To create a controlplane:
