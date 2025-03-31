@@ -48,7 +48,7 @@ Next generate the configs
 ```sh
 mkdir talos-configs
 cd talos-configs
-talosctl gen config homelab <cluster-endpoint> --config-patch @patch.yaml
+talosctl gen config homelab https://<cluster-endpoint>:6443 --config-patch @patch.yaml
 ```
 
 To create a controlplane:
