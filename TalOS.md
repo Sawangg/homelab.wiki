@@ -45,7 +45,7 @@ helm template \
     --set cgroup.hostRoot=/sys/fs/cgroup \
     --set=gatewayAPI.enabled=true \
     --set=gatewayAPI.enableAlpn=true \
-    --set=gatewayAPI.enableAppProtocol=true
+    --set=gatewayAPI.enableAppProtocol=true \
     --set k8sServiceHost=localhost \
     --set k8sServicePort=7445 > cilium.yml
 ```
