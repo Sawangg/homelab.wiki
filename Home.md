@@ -5,6 +5,8 @@ doas pacman -S talosctl helm fluxcd
 yay -S kubecolor
 ```
 
+TODO: Use Omni, don't patch extra cilium manifests and patch Flux to install without a CNI
+
 # Download the image
 
 Go to [https://factory.talos.dev/](https://factory.talos.dev/) and download the appropriate image for your server. In this example I'm using a raw metal arm based image
