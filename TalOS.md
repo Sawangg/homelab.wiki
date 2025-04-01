@@ -1,7 +1,7 @@
-# Install `talosctl` on Arch based distros
+# Local install on Arch
 
 ```sh
-doas pacman -S talosctl
+doas pacman -S talosctl helm fluxcd
 ```
 
 # Download the image
