@@ -5,7 +5,8 @@ doas pacman -S talosctl helm fluxcd
 yay -S kubecolor
 ```
 
-TODO: Use Omni, don't patch extra cilium manifests and patch Flux to install without a CNI
+> [!IMPORTANT]
+> TODO: Use Omni, don't patch extra cilium manifests and patch Flux to install without a CNI
 
 # Download the image
 
