@@ -2,6 +2,7 @@
 
 ```sh
 doas pacman -S talosctl helm fluxcd
+yay -S kubecolor
 ```
 
 # Download the image
