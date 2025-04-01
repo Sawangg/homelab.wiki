@@ -108,6 +108,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: flux-system
+  namespace: flux-system
 type: Opaque
 data:
   username: <BASE64>
