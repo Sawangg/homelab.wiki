@@ -92,3 +92,9 @@ You can now access your cluster using `kubectl` on your local machine!
 kubectl get nodes
 kubectl get pods --all-namespaces
 ```
+
+## Deploy the staging cluster
+
+```sh
+kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
+```
