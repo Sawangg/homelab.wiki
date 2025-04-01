@@ -93,8 +93,29 @@ kubectl get nodes
 kubectl get pods --all-namespaces
 ```
 
-## Deploy the staging cluster
+## Deploy a cluster
 
+Go to [https://github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens) and generate a personal access token. The permissions should be the following: 
+- Administration -> Access: Read-only
+- Contents -> Access: Read and write
+- Metadata -> Access: Read-only
+
+Now create a secret with your username and password and encode both values in base64. The value of the password should be your newly generated token.
+
+```
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: flux-system
+type: Opaque
+data:
+  username: <BASE64>
+  password: <BASE64>
+```
+
+You're now ready to deploy the flux controlled cluster. Here is how to deploy the staging one.
 ```sh
+kubectl apply -f secret.yaml
 kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
 ```
