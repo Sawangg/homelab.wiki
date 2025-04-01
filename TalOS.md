@@ -9,7 +9,7 @@ yay -S kubecolor
 
 Go to [https://factory.talos.dev/](https://factory.talos.dev/) and download the appropriate image for your server. In this example I'm using a raw metal arm based image
 
-# Write the image to disk
+# Write the image to server's disk
 
 ```sh
 xz -d metal-arm64.raw.xz
