@@ -119,7 +119,7 @@ stringData:
 kubectl apply -f gitlab.yaml
 ```
 
-Now edit the `cluster-secret-store` with the project id that you can find on the 3 dots at the top right of the repo. You can now add all of your secrets at the following url: https://gitlab.com/<username>/<repo>/-/settings/ci_cd#js-cicd-variables-settings
+Now edit the `cluster-secret-store` with the project id that you can find on the 3 dots at the top right of the repo. You can now add all of your secrets at the following url: `https://gitlab.com/<username>/<repo>/-/settings/ci_cd#js-cicd-variables-settings`
 
 ### Flux Git access token
 
