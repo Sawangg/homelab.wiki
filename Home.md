@@ -147,4 +147,5 @@ You're now ready to deploy the flux controlled cluster. Here is how to deploy th
 ```sh
 kubectl apply -f secret.yaml
 kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
+kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret store is working
 ```
