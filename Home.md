@@ -101,7 +101,7 @@ kubectl get pods --all-namespaces
 
 ### External secrets
 
-Generate an access token [here](https://gitlab.com/-/user_settings/personal_access_tokens) with the `api` permission and paste it in the following secret
+Generate an access token [here](https://gitlab.com/-/user_settings/personal_access_tokens) with the `api` permission and paste it in the following secret. DO NOT ENCODE IT TO BASE64
 
 ```
 apiVersion: v1
@@ -112,7 +112,7 @@ metadata:
     type: gitlab
 type: Opaque
 stringData:
-  token: **access token in base64 goes here**
+  token: **access token**
 ```
 
 ```sh
