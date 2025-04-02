@@ -99,6 +99,30 @@ kubectl get pods --all-namespaces
 
 ## Deploy a cluster
 
+### External secrets
+
+Generate an access token [here](https://gitlab.com/-/user_settings/personal_access_tokens) with the `api` permission and paste it in the following secret
+
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gitlab-secret
+  labels:
+    type: gitlab
+type: Opaque
+stringData:
+  token: **access token in base64 goes here**
+```
+
+```sh
+kubectl apply -f gitlab.yaml
+```
+
+Now edit the `cluster-secret-store` with the project id that you can find on the 3 dots at the top right of the repo. You can now add all of your secrets at the following url: https://gitlab.com/<username>/<repo>/-/settings/ci_cd#js-cicd-variables-settings
+
+### Flux Git access token
+
 Go to [https://github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens) and generate a personal access token. The permissions should be the following: 
 - Administration -> Access: Read-only
 - Contents -> Access: Read and write
