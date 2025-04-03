@@ -45,6 +45,7 @@ helm template \
     --set ipam.mode=kubernetes \
     --set kubeProxyReplacement=true \
     --set l2announcements.enabled=true \
+    --set bgpControlPlane.enabled=true \
     --set externalIPs.enabled=true \
     --set gatewayAPI.enabled=true \
     --set gatewayAPI.enableAlpn=true \
