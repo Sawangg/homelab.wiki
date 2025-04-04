@@ -147,9 +147,12 @@ data:
   password: <BASE64>
 ```
 
-You're now ready to deploy the flux controlled cluster. Here is how to deploy the staging one.
+You're now ready to deploy the flux controlled cluster. First add the Github token
 ```sh
 kubectl apply -f secret.yaml
+
+Next add your secrets in the external secret provider of choice (default Gitlab), change the ref in `ClusterSecretStore` and add all of the needed secrets. Finally, configure `Cilium`'s ip pool to match your local network. Once everything is ready, simply start Flux's sync
+```sh
 kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
 kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret store is working
 ```
