@@ -1,7 +1,7 @@
 # Local install on Arch
 
 ```sh
-doas pacman -S talosctl helm fluxcd
+doas pacman -S talosctl fluxcd
 yay -S kubecolor
 ```
 
