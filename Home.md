@@ -157,3 +157,12 @@ Next add your secrets in the external secret provider of choice (default Gitlab)
 kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
 kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret store is working
 ```
+
+## Configure your router to access your services
+
+Now that the cluster is up and running, run this command to get the external ip of the traefik service:
+
+```sh
+kubectl get svc -A | grep LoadBalancer
+```
+Now, go inside your router, open the port 80 and 443 and redirect it to this address.
