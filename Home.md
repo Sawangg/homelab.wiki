@@ -134,6 +134,9 @@ Go to [https://github.com/settings/personal-access-tokens](https://github.com/se
 
 Now create a secret with your username and password and encode both values in base64. The value of the password should be your newly generated token.
 
+> [!TIP]
+> You can use `echo -n "my value to encode" | base64` to convert a text to base64
+
 ```
 ---
 apiVersion: v1
