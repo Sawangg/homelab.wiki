@@ -133,9 +133,13 @@ kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
 kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret store is working
 ```
 
+## Edit the Gateway
+
+Edit the gateway.yaml file and change the default hostname with your own
+
 ## Configure your router to access your services
 
-Now that the cluster is up and running, run this command to get the external ip of the http gateway:
+Run this command to get the external ip of the http gateway:
 
 ```sh
 kubectl get gateway http-gateway
