@@ -135,7 +135,7 @@ kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret
 
 ## Edit the Gateway
 
-Edit the gateway.yaml file and change the default hostname with your own
+Edit the `gateway.yaml` file and change the default hostname with your own
 
 ## Configure your router to access your services
 
