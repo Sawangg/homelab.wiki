@@ -145,3 +145,7 @@ Run this command to get the external ip of the http gateway:
 kubectl get gateway http-gateway
 ```
 Now, go inside your router, open the port 80 and 443 and redirect it to this address.
+
+## Edit the External-DNS value
+
+Change the ip address with your public ip address
