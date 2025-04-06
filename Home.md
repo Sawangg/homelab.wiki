@@ -31,34 +31,6 @@ Here is a command using `nmap` to list all Talos running instances on your local
 nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered'
 ```
 
-## Patches
-
-Generate the cilium conf:
-```sh
-helm repo add cilium https://helm.cilium.io/
-helm repo update
-helm template \
-    cilium \
-    cilium/cilium \
-    --version 1.15.6 \
-    --namespace kube-system \
-    --set ipam.mode=kubernetes \
-    --set kubeProxyReplacement=true \
-    --set l2announcements.enabled=true \
-    --set bgpControlPlane.enabled=true \
-    --set externalIPs.enabled=true \
-    --set gatewayAPI.enabled=true \
-    --set gatewayAPI.enableAlpn=true \
-    --set gatewayAPI.enableAppProtocol=true \
-    --set securityContext.capabilities.ciliumAgent="{CHOWN,KILL,NET_ADMIN,NET_RAW,IPC_LOCK,SYS_ADMIN,SYS_RESOURCE,DAC_OVERRIDE,FOWNER,SETGID,SETUID}" \
-    --set securityContext.capabilities.cleanCiliumState="{NET_ADMIN,SYS_ADMIN,SYS_RESOURCE}" \
-    --set cgroup.autoMount.enabled=false \
-    --set cgroup.hostRoot=/sys/fs/cgroup \
-    --set k8sServiceHost=localhost \
-    --set k8sServicePort=7445 > cilium.yml
-```
-Change the content of `patches/cilium.yml` with the content of the newly created `cilium.yml`
-
 ## Install the machines
 
 Next generate the configs
