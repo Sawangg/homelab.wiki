@@ -138,6 +138,6 @@ kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret
 Now that the cluster is up and running, run this command to get the external ip of the http gateway:
 
 ```sh
-kubectl get gateways
+kubectl get gateway http-gateway
 ```
 Now, go inside your router, open the port 80 and 443 and redirect it to this address.
