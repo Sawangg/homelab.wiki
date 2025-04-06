@@ -135,7 +135,7 @@ kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret
 
 ## Configure your router to access your services
 
-Now that the cluster is up and running, run this command to get the external ip of the traefik service:
+Now that the cluster is up and running, run this command to get the external ip of the http gateway:
 
 ```sh
 kubectl get gateways
