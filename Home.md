@@ -127,11 +127,11 @@ You're now ready to deploy the flux controlled cluster. First add the Github tok
 kubectl apply -f secret.yaml
 ```
 
-Next add your secrets in the external secret provider of choice (default Gitlab), change the ref in `ClusterSecretStore` and add all of the needed secrets. Finally, configure `Cilium`'s ip pool to match your local network. Once everything is ready, simply start Flux's sync
-```sh
-kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
-kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret store is working
-```
+Next add your secrets in the external secret provider of choice (default Gitlab), change the ref in `ClusterSecretStore` and add all of the needed secrets. 
+
+## Edit the IP pool
+
+Configure `Cilium`'s ip pool to match your local network in the `ippool.yaml` file
 
 ## Edit the Gateway
 
@@ -141,6 +141,14 @@ Edit the `gateway.yaml` file and change the hostname with your own
 
 Change the ip address with your public ip address
 
+## Start the apps
+
+Once everything is ready, simply start Flux's sync
+```sh
+kubectl apply -f clusters/staging/flux-system/gotk-sync.yaml
+kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret store is working
+```
+
 ## Configure your router to access your services
 
 Run this command to get the external ip of the http gateway:
@@ -148,4 +156,4 @@ Run this command to get the external ip of the http gateway:
 ```sh
 kubectl get gateway http-gateway
 ```
-Now, go inside your router, open the port 80 and 443 and redirect it to this address.
+Now, go inside your router, open the port 80 and 443 and redirect it to this address. If everything is up and running, you should be able to access the services from the internet.
