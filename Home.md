@@ -156,7 +156,7 @@ Run this command to get the external IP of `external-https-gateway`:
 ```sh
 kubectl get gateway external-https-gateway
 ```
-Now, go inside your router, open the port 443 and redirect it to this address. If everything is up and running, you should be able to access the services from the internet.
+Now, go inside your router, open the port `443` and redirect it to this address. If everything is up and running, you should be able to access the services from the internet.
 
 > [!IMPORTANT]
 > Make sure you forward the IP address of the **EXTERNAL** gateway and not the internal one.
