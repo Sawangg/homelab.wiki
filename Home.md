@@ -157,3 +157,7 @@ Run this command to get the external ip of the http gateway:
 kubectl get gateway http-gateway
 ```
 Now, go inside your router, open the port 443 and redirect it to this address. If everything is up and running, you should be able to access the services from the internet.
+
+## Access internal applications
+
+Edit your local machine's DNS with the ip address of the pihole service to access the internal services
