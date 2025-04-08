@@ -154,10 +154,13 @@ kubectl get ClusterSecretStores --all-namespaces # Make sure the external secret
 Run this command to get the external ip of the http gateway:
 
 ```sh
-kubectl get gateway http-gateway
+kubectl get gateway external-https-gateway
 ```
 Now, go inside your router, open the port 443 and redirect it to this address. If everything is up and running, you should be able to access the services from the internet.
 
+> [!IMPORTANT]
+> Make sure you forward the IP address of the **EXTERNAL** gateway and not the internal one.
+
 ## Access internal applications
 
-Edit your local machine's DNS with the ip address of the pihole service to access the internal services
+Edit your local machine's DNS with the IP address of the pihole service to access the internal services
