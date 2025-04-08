@@ -133,9 +133,9 @@ Next add your secrets in the external secret provider of choice (default Gitlab)
 
 Configure `Cilium`'s ip pool to match your local network in the `ippool.yaml` file
 
-## Edit the Gateway
+## Edit the Gateways
 
-Edit the `gateway.yaml` file and change the hostname with your own
+Edit the `external-https-gateway.yaml` & `internal-https-gateway.yaml` files and change the hostname with your own. Also edit the IPs in the annotation so they are in the range of the previously edited IP pool. 
 
 ## Edit the External-DNS value
 
