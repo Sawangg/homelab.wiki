@@ -12,7 +12,7 @@ yay -S kubecolor
 
 For automated GitHub Actions pull requests to work, you will need to enable `Allow GitHub Actions to create and approve pull requests`, for your repository, which can be found at `https://github.com/<ORG>/<REPO>/settings/actions`.
 
-# Download the image
+# Download Talos
 
 Go to [https://factory.talos.dev/](https://factory.talos.dev/) and download the appropriate image for your server. In this example I'm using a raw metal arm based image
 
