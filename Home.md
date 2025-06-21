@@ -2,7 +2,7 @@
 
 ```sh
 doas pacman -S talosctl fluxcd nmap
-yay -S kubecolor
+yay -S kubecolor # Not needed but can be useful
 ```
 
 > [!IMPORTANT]
