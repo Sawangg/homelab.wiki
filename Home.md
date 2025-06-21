@@ -30,9 +30,9 @@ rm metal-arm64.raw # if you don't want to keep the image locally
 
 Endpoints are the IPs of all the controlplanes
 
-Here is a command using `nmap` to list all Talos running instances on your local network
+Here is a command using `nmap` to list all Talos running instances on your local network (change the local IP if needed)
 ```sh
-nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered'
+nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered' | awk '{print $6}'
 ```
 
 ## Install the machines
