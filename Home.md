@@ -31,8 +31,8 @@ Now test that everything is working by running an `omnictl` command. You should 
 omnictl audit-logs
 ```
 
-> [!TODO]
-> Steps to create cluster using omnictl: `omnictl cluster template sync -f cluster.yaml --verbose`
+> [!NOTE]
+> TODO: Steps to create cluster using omnictl: `omnictl cluster template sync -f cluster.yaml --verbose`
 
 # Create a Git repository
 
