@@ -9,14 +9,28 @@ yay -S kubelogin kubecolor
 
 Follow the README of `omni/README.md`
 
-## Install Omnictl on your machine
+## Install and configure Omnictl on your machine
 
-Download the executable from the dashboard and then move it to `/usr/bin`:
+Download the executable from the Omni dashboard and then move it to `/usr/bin`:
 
 ```bash
 sudo mv omnictl-linux-amd64 /usr/bin/omnictl
 sudo chmod +x /usr/bin/omnictl
 ```
+
+To access to your Omni instance using the CLI, download the `omniconfig` file from the Omni dashboard and place it in `~/.talos/omni/config`.
+
+```bash
+mkdir ~/.talos/omni
+mv omniconfig.yaml ~/.talos/omni/config
+```
+
+Now test that everything is working by running an `omnictl` command. You should be redirected to the login page and get the result if everything is working
+
+```bash
+omnictl get clusters
+```
+
 
 # Create a Git repository
 
