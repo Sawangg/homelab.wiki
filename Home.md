@@ -11,7 +11,12 @@ Follow the README of `omni/README.md`
 
 ## Install Omnictl on your machine
 
-Download the executable from the dashboard and then move it to `/usr/bin`
+Download the executable from the dashboard and then move it to `/usr/bin`:
+
+```bash
+sudo mv omnictl-linux-amd64 /usr/bin/omnictl
+sudo chmod +x /usr/bin/omnictl
+```
 
 # Create a Git repository
 
