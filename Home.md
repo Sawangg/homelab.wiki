@@ -3,16 +3,20 @@
 ```sh
 doas pacman -S talosctl fluxcd nmap
 yay -S kubelogin kubecolor
-# install omnictl
 ```
 
 # Install Omni
 
 Follow the README of `omni/README.md`
 
+## Install Omnictl on your machine
+
+Download the executable from the dashboard and then move it to `/usr/bin`
+
 # Create a Git repository
 
 For automated GitHub Actions pull requests to work, you will need to enable `Allow GitHub Actions to create and approve pull requests`, for your repository, which can be found at `https://github.com/<ORG>/<REPO>/settings/actions`.
+
 
 ## Deploy a cluster
 
