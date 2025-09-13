@@ -6,7 +6,7 @@ yay -S kubelogin kubecolor
 # install omnictl
 ```
 
-# Install omni
+# Install Omni
 
 Follow the README of `omni/README.md`
 
