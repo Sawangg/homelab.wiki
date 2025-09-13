@@ -2,77 +2,17 @@
 
 ```sh
 doas pacman -S talosctl fluxcd nmap
-yay -S kubecolor # Not needed but can be useful
+yay -S kubelogin kubecolor
+# install omnictl
 ```
 
-> [!IMPORTANT]
-> TODO: Use Omni, don't patch extra cilium manifests and patch Flux to install without a CNI
+# Install omni
+
+Follow the README of `omni/README.md`
 
 # Create a Git repository
 
 For automated GitHub Actions pull requests to work, you will need to enable `Allow GitHub Actions to create and approve pull requests`, for your repository, which can be found at `https://github.com/<ORG>/<REPO>/settings/actions`.
-
-# Download Talos
-
-Go to [https://factory.talos.dev/](https://factory.talos.dev/) and download the appropriate image for your server. In this example I'm using a raw metal arm based image
-
-# Write the image to server's disk
-
-```sh
-xz -d metal-arm64.raw.xz
-doas dd if=metal-arm64.raw of=/dev/your-disk conv=fsync bs=4M # be careful to choose the correct disk
-rm metal-arm64.raw # if you don't want to keep the image locally
-```
-
-# Install Talos
-
-## Define the Kubernetes Endpoint
-
-Endpoints are the IPs of all the controlplanes
-
-Here is a command using `nmap` to list all Talos running instances on your local network (change the local IP if needed)
-```sh
-nmap -Pn -n -p 50000 192.168.1.0/24 -vv | grep 'Discovered' | awk '{print $6}'
-```
-
-## Install the machines
-
-Next generate the configs
-```sh
-mkdir talos-configs
-cd talos-configs
-talosctl gen config homelab https://<cluster-endpoint>:6443 --config-patch @patches/gateway-api.yml --config-patch @patches/cilium.yml --config-patch @patches/fluxcd.yml
-```
-
-To create a controlplane:
-```sh
-talosctl apply-config --insecure --nodes <node IP> --file controlplane.yaml
-```
-
-Now configure the endpoints to the talosconfig file
-```sh
-talosctl config endpoint <endpoint IPs separated by spaces> --talosconfig=./talosconfig
-```
-
-Wait some times and next bootstrap:
-```sh
-talosctl bootstrap --nodes <node IP> --talosconfig=./talosconfig -e <endpoint IP/DNS name>
-```
-
-```sh
-talosctl dashboard -n <node IP> --talosconfig=./talosconfig -e <endpoint IP/DNS name>
-```
-You can then monitor if everything is working correctly and if so perfect! You just have to retrieve the kubeconfig
-
-```sh
-talosctl kubeconfig --nodes <node IP> --talosconfig=./talosconfig
-```
-You can now access your cluster using `kubectl` on your local machine!
-
-```sh
-kubectl get nodes
-kubectl get pods --all-namespaces
-```
 
 ## Deploy a cluster
 
