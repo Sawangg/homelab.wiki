@@ -28,9 +28,11 @@ mv omniconfig.yaml ~/.talos/omni/config
 Now test that everything is working by running an `omnictl` command. You should be redirected to the login page and get the result if everything is working
 
 ```bash
-omnictl get clusters
+omnictl audit-logs
 ```
 
+> [!TODO]
+> Steps to create cluster using omnictl: `omnictl cluster template sync -f cluster.yaml --verbose`
 
 # Create a Git repository
 
